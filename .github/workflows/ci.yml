@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Matches rust-toolchain.toml. Cargo.toml rust-version (1.89) is the MSRV.
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@1.97.1
+        with:
+          components: clippy, rustfmt
+
+      - name: Install bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install just
+        uses: extractions/setup-just@v3
+
+      - name: Install frontend deps
+        run: bun install --frozen-lockfile
+        working-directory: ui
+
+      - name: Version check
+        run: just version-check
+
+      - name: fmt
+        run: cargo fmt --all -- --check
+
+      - name: actionlint
+        uses: rhysd/actionlint@03d0035246f3e81f36aed592ffb4bebf33a03106 # v1.7.7
+
+      - name: clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Frontend build
+        run: bun run build
+        working-directory: ui
+
+      - name: Console bundle has no version
+        run: just dist-version-check
+
+      - name: Frontend lint
+        run: bun run lint
+        working-directory: ui
+
+      - name: Frontend tests
+        run: bun run test
+        working-directory: ui
+
+      - name: API client up to date
+        run: just api-check

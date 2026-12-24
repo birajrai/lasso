@@ -1,0 +1,11 @@
+target/
+ui/node_modules/
+ui/dist/
+node_modules/
+.git/
+data/
+.env
+.env.*
+.DS_Store
+*.pem
+*.key
