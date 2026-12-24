@@ -1,0 +1,11 @@
+/target
+/data
+/ui/dist
+/ui/node_modules
+.DS_Store
+.ai/todo.md
+
+# Graft local index and cache
+/graft/
+
+/graft/.cache

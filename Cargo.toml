@@ -1,0 +1,66 @@
+[package]
+name = "lasso"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.89"
+description = "S3-compatible object storage server — single-binary replacement for MinIO"
+license = "MIT"
+repository = "https://github.com/birajrai/lasso"
+authors = ["Lasso Contributors"]
+keywords = ["s3", "object-storage", "minio", "storage", "server"]
+categories = ["web-programming::http-server", "filesystem"]
+
+[dependencies]
+# HTTP server
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace"] }
+hyper = "1"
+hyper-util = { version = "0.1", features = ["tokio", "server-auto", "service"] }
+http = "1"
+bytes = "1"
+
+# XML
+quick-xml = { version = "0.37", features = ["serialize"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Auth / crypto
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Config
+clap = { version = "4", features = ["derive", "env"] }
+
+# Utilities
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+md-5 = "0.10"
+crc32fast = "1"
+crc32c = "0.6"
+sha1 = "0.10"
+percent-encoding = "2"
+thiserror = "2"
+anyhow = "1"
+tokio-util = { version = "0.7", features = ["io"] }
+futures = "0.3"
+base64 = "0.22"
+
+# Embedded UI assets
+rust-embed = "8"
+mime_guess = "2"
+rand = "0.10.0"
+reed-solomon-erasure = "6"
+aes-gcm = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+utoipa = { version = "5", features = ["axum_extras"] }
+
+[dev-dependencies]
+reqwest = { version = "0.12", features = ["json"] }
+tempfile = "3"
